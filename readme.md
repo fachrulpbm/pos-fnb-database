@@ -1,9 +1,9 @@
 **Database Point of Sales (PoS)  
 Food and Beverages (FnB)**
 
-![ERD](images/0dddd9fc3894aa565cbf9787cf2a04145dded4c2c00aba4f59bb21eee6b467b5.png)  
-
 Berikut adalah dokumentasi kamus data (_Data Dictionary_) lengkap yang menjelaskan fungsi setiap kolom (_field_) pada seluruh **15 tabel** di dalam skema database **pos_fnb**.
+
+![ERD](images/0dddd9fc3894aa565cbf9787cf2a04145dded4c2c00aba4f59bb21eee6b467b5.png)  
 
 **Modul 1: Katalog & Buku Menu**
 
