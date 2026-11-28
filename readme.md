@@ -20,7 +20,7 @@ Menyimpan pengelompokan tingkat pertama untuk kebutuhan sistem kasir (POS) sekal
 | printer_station | VARCHAR(20)   | Tujuan cetak tiket pesanan otomatis saat transaksi dibayar (KITCHEN, BAR, atau CASHIER).                      |
 | display_order   | INT           | Urutan tampilan kategori di layar kasir dan halaman buku menu.                                                |
 
-![](images/image2.png)
+![categories](images/bde28435323818e5067c0ac16db56f33c2fcfce5e006cb66c84e25f91aae49b9.png)  
 
 **2\. Tabel sub_categories**
 
@@ -34,7 +34,7 @@ Menyimpan pengelompokan lebih spesifik di bawah kategori utama untuk mempermudah
 | name            | VARCHAR(100)  | Nama sub-kategori yang tampil di buku menu dan filter POS.                             |
 | display_order   | INT           | Urutan tampilan sub-kategori di dalam kategori induknya.                               |
 
-![](images/image3.png)
+![sub categories](images/24c0c830a29169c0bbcf9e7ab7d46b80679ed7a01c990322ef0933b00ee1b34a.png)  
 
 **3\. Tabel products**
 
@@ -51,7 +51,7 @@ Menyimpan informasi induk suatu hidangan atau minuman tanpa membedakan ukuran po
 | is_active       | BOOLEAN       | Status ketersediaan menu (TRUE = tampil di kasir, FALSE = disembunyikan/arsip). |
 | created_at      | TIMESTAMP     | Waktu kapan data menu pertama kali ditambahkan ke sistem.                       |
 
-![](images/image4.png)
+![products](images/9e69c8617674f37d227b74c881c6cc981fa9dd903ab07f57bd1acba5c289ccd5.png)  
 
 **4\. Tabel product_variants**
 
@@ -67,7 +67,7 @@ Memecah produk induk menjadi SKU terpisah berdasarkan ukuran porsi atau gelas (_
 | estimated_cogs | DECIMAL(12,2) | Estimasi Harga Pokok Penjualan (HPP) per porsi sesuai ukuran resepnya.                              |
 | is_active      | BOOLEAN       | Status aktif varian ukuran tersebut di kasir.                                                       |
 
-![](images/image5.png)
+![variants](images/0d0ccbede7ff6f67e4bfb4bb06bfb0e60aea412575ab7f54861b35ea93d91056.png)  
 
 **5\. Tabel bundle_items**
 
@@ -80,7 +80,7 @@ Mendefinisikan rincian item penyusun apabila suatu SKU merupakan menu paket (_Va
 | child_variant_id  | INT (FK)      | Merujuk ke product_variants.variant_id milik menu satuan di dalam paket (contoh: Ayam Kremes + Jasmine Tea). |
 | quantity          | INT           | Jumlah porsi item anak yang didapat dalam 1 paket tersebut.                                                  |
 
-![](images/image6.png)
+![bundle items](images/730197b6ebe4f81abcfc08e8d828fb67d17202b23c74093f85902b80e135aef8.png) 
 
 **Modul 2: Kustomisasi (_Modifiers_)**
 
@@ -97,7 +97,7 @@ Menyimpan kelompok opsi tambahan atau preferensi penyajian beserta aturan pemili
 | min_select     | INT           | Jumlah minimal opsi yang harus dipilih pelanggan.                                         |
 | max_select     | INT           | Jumlah maksimal opsi yang boleh dipilih pelanggan.                                        |
 
-![](images/image7.png)
+![modifier groups](images/4ff0190b16280b271ce853c9849ffa4b18dee0aa933dea8a3e35073df39c2564.png)  
 
 **7\. Tabel modifiers**
 
@@ -112,7 +112,7 @@ Menyimpan daftar item pilihan di dalam setiap grup _modifier_, baik yang gratis 
 | extra_cogs     | DECIMAL(12,2) | Tambahan biaya modal/HPP jika opsi tersebut memakai bahan baku ekstra.                |
 | is_active      | BOOLEAN       | Status ketersediaan opsi _modifier_ di kasir.                                         |
 
-![](images/image8.png)
+![modifiers](images/aea590e1cf2b486a67a1fa0e62d4228cccfb42f91b22cc7e05bb12555ca65553.png)  
 
 **8\. Tabel product_modifier_groups**
 
@@ -123,7 +123,7 @@ Tabel penghubung (_junction table_) relasi _Many-to-Many_ antara produk dan grup
 | product_id     | INT (PK, FK)  | Merujuk ke products.product_id.                                         |
 | group_id       | INT (PK, FK)  | Merujuk ke modifier_groups.group_id yang berlaku untuk produk tersebut. |
 
-![](images/image9.png)
+![product modifier groups](images/520757276e1ba5ab283cbb1de93e09cbec8207ad9ae3e159cd68ba9c1659d838.png)  
 
 **Modul 3: Harga Kanal & Inventaris (_Resep / HPP_)**
 
@@ -140,7 +140,7 @@ Menyimpan kanal penjualan serta aturan pajak, _service charge_, dan _mark-up_ ha
 | tax_pb1_pct        | DECIMAL(5,2)  | Persentase pajak restoran PB1 (standar 10.00).                                            |
 | default_markup_pct | DECIMAL(5,2)  | Persentase kenaikan harga bawaan (contoh: 20.00 untuk aplikasi pesan-antar daring).       |
 
-![](images/image10.png)
+![sales channels](images/137f72148f8b45b02046a1cc1347ac2312280f8457b33559e0af9bea47ba2d66.png)  
 
 **10\. Tabel product_channel_prices**
 
@@ -152,7 +152,7 @@ Menyimpan daftar harga jual khusus yang telah dibulatkan untuk setiap varian pro
 | channel_id     | INT (PK, FK)  | Merujuk ke sales_channels.channel_id.                                       |
 | channel_price  | DECIMAL(12,2) | Harga jual spesifik pada kanal tersebut (misal: harga _mark-up_ di GoFood). |
 
-![](images/image11.png)
+![product channel prices](images/8eb676e606cb3ab3d0f3b5c5eefa8fc754d4f4f6d22b30cfedfe289a499cddb0.png)  
 
 **11\. Tabel ingredients**
 
@@ -167,7 +167,7 @@ Menyimpan data master seluruh bahan baku masakan, minuman, serta kemasan _take-a
 | unit_cost       | DECIMAL(12,4) | Harga modal per 1 satuan terkecil untuk kalkulasi HPP yang presisi.          |
 | current_stock   | DECIMAL(12,2) | Saldo jumlah stok terkini yang tersedia di gudang/gerai.                     |
 
-![](images/image12.png)
+![ingredients](images/69ee4f7b7a073d38483a5a3895d2b44ed63491b6675630447b90607576575fd3.png)  
 
 **12\. Tabel recipes**
 
@@ -182,7 +182,7 @@ Menyimpan takaran resep (_Bill of Materials_) untuk memotong stok otomatis dan m
 | quantity_needed  | DECIMAL(10,3) | Jumlah takaran bahan yang berkurang setiap 1 porsi terjual.                                       |
 | apply_on_channel | VARCHAR(20)   | Penentu kondisi pemotongan stok: ALL (semua pesanan) atau TAKE_AWAY (khusus kemasan bawa pulang). |
 
-![](images/image13.png)
+![recipes](images/05f6d47ea29741b3197a9dd009846de9788ecdd7c4644de6f1c12f35e8840405.png)  
 
 **Modul 4: Transaksi Kasir (_POS_) & Analisis Bisnis**
 
@@ -204,7 +204,7 @@ Menyimpan data header struk transaksi penjualan untuk analisis omzet, jam sibuk,
 | grand_total           | DECIMAL(12,2) | Total akhir tagihan yang dibayarkan oleh pelanggan.                           |
 | payment_method        | VARCHAR(30)   | Metode pembayaran (CASH, QRIS, DEBIT, ONLINE_WALLET).                         |
 
-![](images/image14.png)
+![orders](images/dc9e9c4268ca420f8ef6d97761df387ee30f99163cd2d69ff7bc4073c993f1b9.png)  
 
 **14\. Tabel order_items**
 
@@ -220,7 +220,7 @@ Menyimpan rincian baris menu yang dibeli dalam satu struk transaksi sekaligus me
 | unit_cogs_recorded | DECIMAL(12,2) | HPP satuan saat transaksi terjadi untuk akurasi laporan laba kotor historis.                               |
 | total_line_price   | DECIMAL(12,2) | Total harga baris ((unit_price_sold + total_modifier_price) \* quantity).                                  |
 
-![](images/image15.png)
+![order items](images/921d8c16d5426ed0e0a1fde057f6286aed0afd1b3762bc925b93f09f3b0a0c5b.png)  
 
 **15\. Tabel order_item_modifiers**
 
@@ -234,7 +234,7 @@ Menyimpan rincian opsi _modifier_ (gratis maupun berbayar) yang dipilih pelangga
 | modifier_price_sold    | DECIMAL(12,2) | Harga _modifier_ yang dibebankan saat transaksi (0 jika _Free Modifier_).            |
 | modifier_cogs_recorded | DECIMAL(12,2) | Tambahan HPP _modifier_ saat transaksi untuk menghitung margin bersih secara akurat. |
 
-![](images/image16.png)
+![order item modifiers](images/5a5b48ac579eef2435694fcb4c28fb85696d57de4201311d2fed4fddefdab5c4.png) 
 
 **Data Definition Language (DDL)**
 
